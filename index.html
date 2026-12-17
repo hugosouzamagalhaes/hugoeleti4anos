@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 anos de nóis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..800,0..100&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --blush: #fff0f3;
+    --petal: #ffd6e2;
+    --rose: #e0457b;
+    --berry: #a3174f;
+    --plum: #3b1230;
+    --ink: #4a1f33;
+    --lilac: #d9c7f5;
+    --paper: #fffaf8;
+    --radius: 18px;
+    --serif: "Fraunces", Georgia, serif;
+    --hand: "Caveat", "Segoe Script", cursive;
+    --sans: "Nunito", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--blush);
+    line-height: 1.65;
+    font-size: 1.05rem;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-variation-settings: "SOFT" 100;
+    line-height: 1.1;
+    color: var(--plum);
+  }
+  h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 650; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+  section { padding: clamp(4rem, 9vw, 7rem) 0; }
+  .section-head { max-width: 34rem; margin-bottom: 3rem; }
+  .section-head p { margin-top: 1rem; font-size: 1.1rem; }
+
+  /* ---------- corações flutuantes ---------- */
+  #hearts { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .heart {
+    position: absolute; bottom: -40px;
+    color: var(--rose);
+    animation: rise linear forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0) rotate(-8deg) scale(.6); opacity: 0; }
+    10%  { opacity: .9; }
+    100% { transform: translate(var(--drift), -110vh) rotate(12deg) scale(1.1); opacity: 0; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: 3rem 0;
+    background:
+      radial-gradient(circle at 85% 12%, var(--lilac) 0, transparent 38%),
+      radial-gradient(circle at 8% 90%, var(--petal) 0, transparent 45%),
+      var(--blush);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-note {
+    font-family: var(--hand);
+    font-size: 1.9rem;
+    color: var(--berry);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: .6rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, 10vw, 7rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .hero h1 .num {
+    color: var(--rose);
+    font-style: italic;
+    display: inline-block;
+    animation: beat 1.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes beat {
+    0%, 60%, 100% { transform: scale(1); }
+    15% { transform: scale(1.08); }
+    30% { transform: scale(1); }
+    42% { transform: scale(1.05); }
+  }
+  .hero p.sub { margin-top: 1.4rem; max-width: 30rem; font-size: 1.2rem; }
+  .btn {
+    margin-top: 2rem;
+    display: inline-block;
+    font: 700 1.05rem var(--sans);
+    color: #fff;
+    background: var(--rose);
+    border: 0;
+    padding: .95rem 1.8rem;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 0 var(--berry);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(3px); box-shadow: 0 5px 0 var(--berry); }
+  .btn:active { transform: translateY(8px); box-shadow: 0 0 0 var(--berry); }
+
+  /* ---------- polaroid ---------- */
+  .polaroid {
+    background: var(--paper);
+    padding: 14px 14px 0;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(74, 31, 51, .2);
+    transform: rotate(var(--rot, 0deg));
+    transition: transform .25s;
+    cursor: zoom-in;
+    border: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    width: 100%;
+  }
+  .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
+  .polaroid .ph { aspect-ratio: 1; background: var(--petal); overflow: hidden; position: relative; }
+  .polaroid .ph img, .polaroid .ph video { width: 100%; height: 100%; object-fit: cover; }
+  .polaroid figcaption, .polaroid .cap {
+    font-family: var(--hand);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    text-align: center;
+    padding: .8rem .4rem 1rem;
+    color: var(--plum);
+    min-height: 3.6rem;
+  }
+  .hero .polaroid { cursor: default; max-width: 400px; margin-inline: auto; --rot: 4deg; position: relative; }
+  .hero .polaroid::before {
+    content: ""; position: absolute; top: -14px; left: 50%;
+    width: 110px; height: 30px; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(217, 199, 245, .75);
+  }
+  .placeholder {
+    position: absolute; inset: 0;
+    display: grid; place-items: center; text-align: center;
+    color: var(--berry);
+    font-family: var(--hand); font-size: 1.4rem; padding: 1rem;
+    background:
+      repeating-linear-gradient(45deg, rgba(224,69,123,.08) 0 12px, transparent 12px 24px),
+      var(--petal);
+  }
+  .placeholder b { display: block; font-size: 3rem; line-height: 1; font-family: var(--sans); }
+
+  /* ---------- CONTADOR ---------- */
+  .counter { background: var(--plum); color: var(--petal); text-align: center; }
+  .counter h2 { color: #fff; max-width: 30rem; margin-inline: auto; }
+  .counter .lead { margin: 1rem auto 0; max-width: 32rem; }
+  .counter .exact {
+    font-family: var(--serif);
+    font-variation-settings: "SOFT" 100;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    color: #fff;
+    margin: 2.2rem 0 2rem;
+  }
+  .clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 640px; margin-inline: auto; }
+  .clock div {
+    background: rgba(255,255,255,.08);
+    border: 2px dashed rgba(255, 214, 226, .4);
+    border-radius: var(--radius);
+    padding: 1.2rem .5rem;
+  }
+  .clock strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .clock span { font-size: .95rem; }
+
+  /* ---------- HISTÓRIA ---------- */
+  .timeline { position: relative; display: grid; gap: 3.5rem; }
+  .timeline::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0;
+    border-left: 3px dotted var(--rose); transform: translateX(-50%);
+  }
+  .event { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; position: relative; }
+  .event::after {
+    content: "♥"; position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--blush); color: var(--rose); font-size: 1.6rem;
+    padding: .3rem 0; line-height: 1;
+  }
+  .event .text { text-align: right; }
+  .event:nth-child(even) .text { order: 2; text-align: left; }
+  .event .date { font-family: var(--hand); font-size: 1.7rem; color: var(--berry); }
+  .event h3 { font-size: 1.8rem; margin: .2rem 0 .6rem; }
+  .event .polaroid { max-width: 320px; cursor: zoom-in; }
+  .event:nth-child(odd) .polaroid { --rot: 3deg; }
+  .event:nth-child(even) .polaroid { --rot: -3deg; justify-self: end; }
+  .event:nth-child(even) .media { order: 1; }
+  .event:nth-child(even) .media .polaroid { justify-self: start; }
+
+  /* ---------- GALERIA ---------- */
+  .gallery { background: linear-gradient(var(--blush), var(--petal)); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2.2rem 1.6rem;
+  }
+  .grid .polaroid:nth-child(3n+1) { --rot: -3deg; }
+  .grid .polaroid:nth-child(3n+2) { --rot: 2deg; }
+  .grid .polaroid:nth-child(3n)   { --rot: -1deg; }
+
+  /* ---------- MOTIVOS ---------- */
+  .reasons ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+  .reasons li {
+    background: #fff;
+    padding: 1.6rem 1.5rem 1.6rem 4rem;
+    border-radius: var(--radius) var(--radius) var(--radius) 4px;
+    position: relative;
+    box-shadow: 0 6px 0 var(--petal);
+  }
+  .reasons li::before {
+    content: "♥"; position: absolute; left: 1.4rem; top: 1.3rem;
+    font-size: 1.7rem; color: var(--rose);
+  }
+  .reasons li:nth-child(even) { background: #fff7fb; box-shadow: 0 6px 0 var(--lilac); border-radius: var(--radius) var(--radius) 4px var(--radius); }
+
+  /* ---------- CARTA ---------- */
+  .letter { background: var(--plum); text-align: center; }
+  .letter .open-btn { margin-top: 0; }
+  .letter h2 { color: #fff; margin-bottom: 2rem; }
+  .paper {
+    max-height: 0; overflow: hidden; opacity: 0;
+    transition: max-height 1s ease, opacity .8s ease, margin .5s;
+    max-width: 640px; margin-inline: auto;
+  }
+  .paper.open { max-height: 2400px; opacity: 1; margin-top: 2.5rem; }
+  .paper-inner {
+    background: var(--paper);
+    color: var(--ink);
+    text-align: left;
+    padding: clamp(1.6rem, 5vw, 3rem);
+    border-radius: 6px;
+    background-image: repeating-linear-gradient(transparent 0 33px, rgba(224,69,123,.18) 33px 34px);
+    background-position: 0 1.2rem;
+    transform: rotate(-1deg);
+  }
+  .paper-inner p { font-family: var(--hand); font-size: 1.65rem; line-height: 34px; margin-bottom: 34px; }
+  .paper-inner .sign { text-align: right; color: var(--berry); font-size: 2rem; margin-bottom: 0; }
+
+  /* ---------- FINAL ---------- */
+  .final { text-align: center; padding-bottom: 5rem; }
+  .final .big { font-size: clamp(5rem, 20vw, 11rem); color: var(--rose); line-height: 1; display: block; animation: beat 1.8s ease-in-out infinite; }
+  .final h2 { margin: .5rem 0 1rem; }
+  .final p { max-width: 30rem; margin-inline: auto; }
+  footer { text-align: center; padding: 1.5rem; font-family: var(--hand); font-size: 1.4rem; color: var(--berry); }
+
+  /* ---------- LIGHTBOX ---------- */
+  dialog {
+    border: 0; background: transparent; margin: auto; max-width: min(92vw, 760px); overflow: visible;
+  }
+  dialog::backdrop { background: rgba(59, 18, 48, .85); }
+  dialog .polaroid { cursor: default; --rot: 0deg; }
+  dialog .polaroid:hover { transform: none; }
+  dialog .ph { aspect-ratio: auto; max-height: 72vh; display: grid; place-items: center; }
+  dialog .ph img, dialog .ph video { object-fit: contain; max-height: 72vh; width: 100%; }
+  dialog .ph .placeholder { position: relative; min-height: 300px; width: 100%; }
+  .close {
+    position: absolute; top: -14px; right: -14px; width: 42px; height: 42px;
+    border-radius: 50%; border: 0; background: var(--rose); color: #fff;
+    font-size: 1.4rem; cursor: pointer; z-index: 3;
+  }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero p.sub { margin-inline: auto; }
+    .hero .polaroid { max-width: 300px; order: -1; }
+    .timeline::before { left: 14px; }
+    .event { grid-template-columns: 1fr; gap: 1.2rem; padding-left: 2.8rem; }
+    .event::after { left: 14px; top: 0.3rem; transform: translateX(-50%); }
+    .event .text, .event:nth-child(even) .text { text-align: left; order: 0; }
+    .event:nth-child(even) .media { order: 0; }
+    .event:nth-child(even) .polaroid, .event .polaroid { justify-self: start; max-width: 280px; }
+    .clock { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero h1 .num, .final .big { animation: none; }
+    .paper { transition: none; }
+    .heart { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="hero-note" id="hero-nota"></span>
+      <h1 id="hero-titulo"></h1>
+      <p class="sub" id="hero-sub"></p>
+      <button class="btn" id="hero-btn" type="button"></button>
+    </div>
+    <figure class="polaroid" id="hero-foto"></figure>
+  </div>
+</header>
+
+<section class="counter" id="tempo">
+  <div class="wrap">
+    <h2 id="cont-titulo"></h2>
+    <p class="lead" id="cont-texto"></p>
+    <p class="exact" id="cont-exato" aria-live="off"></p>
+    <div class="clock" role="timer">
+      <div><strong id="c-dias">0</strong><span>dias</span></div>
+      <div><strong id="c-horas">0</strong><span>horas</span></div>
+      <div><strong id="c-min">0</strong><span>minutos</span></div>
+      <div><strong id="c-seg">0</strong><span>segundos</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="hist-titulo"></h2>
+      <p id="hist-texto"></p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="gal-titulo"></h2>
+      <p id="gal-texto"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="reasons" id="motivos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="mot-titulo"></h2>
+      <p id="mot-texto"></p>
+    </div>
+    <ul id="mot-lista"></ul>
+  </div>
+</section>
+
+<section class="letter" id="carta">
+  <div class="wrap">
+    <h2 id="carta-titulo"></h2>
+    <button class="btn open-btn" id="carta-btn" type="button" aria-expanded="false" aria-controls="carta-papel"></button>
+    <div class="paper" id="carta-papel">
+      <div class="paper-inner" id="carta-texto"></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="big" aria-hidden="true">♥</span>
+    <h2 id="fim-titulo"></h2>
+    <p id="fim-texto"></p>
+  </div>
+</section>
+
+<footer id="rodape"></footer>
+
+<dialog id="lightbox">
+  <button class="close" type="button" aria-label="Fechar">×</button>
+  <figure class="polaroid" id="lb-content"></figure>
+</dialog>
+
+
+<!-- ================================================================
+     ✏️  AQUI VOCÊ EDITA TUDO  ✏️
+
+     • Textos: troque o que está entre aspas "assim".
+     • Fotos: coloque as imagens na pasta "fotos" (ao lado deste
+       arquivo index.html) e escreva o caminho, ex: "fotos/praia.jpg".
+       Deixe "" (vazio) para aparecer um espacinho fofo de placeholder.
+     • Quer mais um momento, foto ou motivo? Copie uma linha/bloco
+       e cole logo abaixo. Para remover, apague.
+     ================================================================ -->
+<script>
+const SITE = {
+
+  // Título que aparece na aba do navegador
+  tituloAba: "4 anos de nóis ♥",
+
+  // Data em que vocês começaram a namorar (ANO-MÊS-DIA)
+  dataInicio: "2022-12-17T00:00:00",
+
+  // ---------- TOPO ----------
+  hero: {
+    nota: "Para a mais linda do mundo",
+    titulo: "4 anos de nóis",      // o "4" fica rosa e pulsando
+    destaque: "4",                 // trecho do título que ganha destaque (deixe "" para nenhum)
+    subtitulo: "Hoje é dia de lembrar cada sorriso, cada abraço e cada pxinho nosso.",
+    botao: "Ver nossa história",
+    foto: "fotos/capa.jpeg",        // foto grande do topo
+    legenda: "Us ♥"
+  },
+
+  // ---------- CONTADOR ----------
+  contador: {
+    titulo: "Cada segundo ao seu lado conta",
+    texto: "Esse relógio não para desde o primeiro dia 17. E nunca vai parar."
+  },
+
+  // ---------- NOSSA HISTÓRIA (linha do tempo) ----------
+  historia: {
+    titulo: "Nossa história",
+    texto: "Momentos nossos",
+    momentos: [
+      {
+        data: "O começo",
+        titulo: "Fazendo o L juntos em 2022",
+        texto: "Eu ainda não sabia, mas tava começando a melhor história da minha vida",
+        foto: "fotos/momento1.jpeg"
+      },
+      {
+        data: "Ainda em 2022",
+        titulo: "Quando eu vi que era o cara mais apaixonado do mundo",
+        texto: "O dia em que eu me derreti por você.",
+        foto: "fotos/momento2.mp4"
+      },
+      {
+        data: "No barradão juntos",
+        titulo: "Nóis e nosso leão",
+        texto: "Um de muitos jogos que estávamos juntins.",
+        foto: "fotos/momento3.jpeg"
+      },
+      {
+        data: "Hoje",
+        titulo: "4 anos e eu ainda escolho você",
+        texto: "E se eu pudesse voltar no tempo, escolheria você de novo, todas as vezes.",
+        foto: "fotos/momento4.jpeg"
+      }
+    ]
+  },
+
+  // ---------- GALERIA DE FOTOS ----------
+  galeria: {
+    titulo: "Nosso álbum",
+    texto: "Clique em uma foto para ver maior.",
+    fotos: [
+      { src: "fotos/foto1.jpeg", legenda: "Ano novo" },
+      { src: "fotos/foto2.jpeg", legenda: "Barradão" },
+      { src: "fotos/foto3.jpeg", legenda: "No show" },
+      { src: "fotos/foto4.jpeg", legenda: "Muito loucos" },
+      { src: "fotos/foto5.jpeg", legenda: "Em madre" },
+      { src: "fotos/foto6.jpeg", legenda: "Eu e minha gatinha" },
+      { src: "fotos/foto7.jpeg", legenda: "Eu e minha gatinha 2" },
+      { src: "fotos/foto8.jpeg", legenda: "Eu e minha gatinha 3" },
+      { src: "fotos/foto9.jpeg", legenda: "Abração gostoso" },
+      { src: "fotos/foto10.jpeg", legenda: "Ano novo 2" },
+      { src: "fotos/foto11.jpeg", legenda: "Natal" },
+      { src: "fotos/foto12.jpeg", legenda: "<3" }
+    ]
+  },
+
+  // ---------- MOTIVOS PARA AMAR ----------
+  motivos: {
+    titulo: "Por que eu te amo",
+    texto: "A lista é bem maior que isso, mas pra começar...",
+    lista: [
+      "Tem o sorriso mais lindo do mundo.",
+      "Me entende até quando eu tô em silêncio",
+      "É a mulher mais gata que eu já vi na vida",
+      "Com você eu posso ser exatamente eu mesmo",
+      "Você me faz querer ser alguém melhor",
+      "É a mulher mais inteligente de todas",
+      "Torna as coisas simples as mais especiais",
+      "Tem o corpo perfeito esculpido pelos deuses"
+
+    ]
+  },
+
+  // ---------- CARTA ----------
+  carta: {
+    titulo: "Tenho uma coisa pra te dizer",
+    botao: "Abrir minha carta ♥",
+    botaoFechar: "Guardar a carta",
+    paragrafos: [
+      "Meu amor,",
+      "Quatro anos se passaram e eu ainda sinto nervoso que fico suado quando vejo você chegando.",
+      "Obrigado por cada dia, por cada conversa, por cada abraço que me fez sentir em casa. Você é minha pessoa favorita no mundo inteirin.",
+      "Que venham muitos anos pela frente, sempre de mãos dadas dando 3 toques com o dedo."
+    ],
+    assinatura: "Com todo o meu amor, Puppy Hugo"
+  },
+
+  // ---------- FINAL ----------
+  final: {
+    titulo: "Feliz 4 anos, minha gostosa!",
+    texto: "Te amo hoje, amanhã e em todos os dias que vierem."
+  },
+
+  rodape: "Feito com amor, só pra tu ♥"
+};
+</script>
+
+<!-- ================= daqui pra baixo você não precisa mexer ================= -->
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.title = SITE.tituloAba;
+
+  /* ---------- helpers ---------- */
+  const isVideo = (src) => /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(src || "");
+
+  function photoBox(src, alt, full) {
+    const ph = document.createElement("div");
+    ph.className = "ph";
+    const addPlaceholder = () => {
+      ph.innerHTML = "";
+      const p = document.createElement("div");
+      p.className = "placeholder";
+      const box = document.createElement("div");
+      const heart = document.createElement("b");
+      heart.textContent = "♥";
+      box.appendChild(heart);
+      box.append(src ? "Não achei o arquivo:" : "Coloque sua foto aqui");
+      if (src) {
+        const path = document.createElement("small");
+        path.style.cssText = "display:block;font-family:var(--sans);font-size:.8rem;word-break:break-all;margin-top:.3rem";
+        path.textContent = src;
+        box.appendChild(path);
+      }
+      p.appendChild(box);
+      ph.appendChild(p);
+    };
+    if (!src) { addPlaceholder(); return ph; }
+
+    if (isVideo(src)) {
+      const v = document.createElement("video");
+      v.src = src;
+      v.playsInline = true;
+      v.preload = "metadata";
+      v.setAttribute("aria-label", alt || "Vídeo");
+      if (full) {            // dentro do lightbox: com controles e som
+        v.controls = true;
+        v.autoplay = true;
+      } else {               // miniatura: toca sozinho, mudo e em loop
+        v.muted = true;
+        v.loop = true;
+        v.autoplay = true;
+      }
+      v.addEventListener("error", addPlaceholder);
+      v.addEventListener("loadeddata", () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); });
+      ph.appendChild(v);
+      return ph;
+    }
+
+    const img = document.createElement("img");
+    img.src = src; img.alt = alt || ""; img.loading = "lazy";
+    img.addEventListener("error", addPlaceholder);
+    ph.appendChild(img);
+    return ph;
+  }
+
+  function polaroid(tag, src, caption, openable) {
+    const el = document.createElement(tag);
+    el.className = "polaroid";
+    el.appendChild(photoBox(src, caption));
+    const cap = document.createElement(tag === "figure" ? "figcaption" : "div");
+    cap.className = "cap";
+    cap.textContent = caption || "";
+    el.appendChild(cap);
+    if (openable) {
+      el.addEventListener("click", () => openLightbox(src, caption));
+    }
+    return el;
+  }
+
+  /* ---------- hero ---------- */
+  $("hero-nota").textContent = SITE.hero.nota;
+  const h1 = $("hero-titulo");
+  const t = SITE.hero.titulo, d = SITE.hero.destaque;
+  if (d && t.includes(d)) {
+    const i = t.indexOf(d);
+    h1.append(t.slice(0, i));
+    const span = document.createElement("span");
+    span.className = "num"; span.textContent = d;
+    h1.append(span, t.slice(i + d.length));
+  } else { h1.textContent = t; }
+  $("hero-sub").textContent = SITE.hero.subtitulo;
+  $("hero-btn").textContent = SITE.hero.botao;
+  const heroFig = $("hero-foto");
+  heroFig.appendChild(photoBox(SITE.hero.foto, SITE.hero.legenda));
+  const hc = document.createElement("figcaption");
+  hc.className = "cap"; hc.textContent = SITE.hero.legenda || "";
+  heroFig.appendChild(hc);
+
+  /* ---------- contador ---------- */
+  $("cont-titulo").textContent = SITE.contador.titulo;
+  $("cont-texto").textContent = SITE.contador.texto;
+  const start = new Date(SITE.dataInicio);
+  const plural = (n, s, p) => n + " " + (n === 1 ? s : p);
+  function tick() {
+    const now = new Date();
+    const diff = Math.max(0, now - start);
+    const secs = Math.floor(diff / 1000);
+    $("c-dias").textContent = Math.floor(secs / 86400).toLocaleString("pt-BR");
+    $("c-horas").textContent = Math.floor((secs % 86400) / 3600);
+    $("c-min").textContent = Math.floor((secs % 3600) / 60);
+    $("c-seg").textContent = secs % 60;
+
+    let y = now.getFullYear() - start.getFullYear();
+    let m = now.getMonth() - start.getMonth();
+    let dd = now.getDate() - start.getDate();
+    if (dd < 0) { m--; dd += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    const parts = [];
+    if (y > 0) parts.push(plural(y, "ano", "anos"));
+    if (m > 0) parts.push(plural(m, "mês", "meses"));
+    parts.push(plural(dd, "dia", "dias"));
+    const last = parts.pop();
+    $("cont-exato").textContent = parts.length ? parts.join(", ") + " e " + last + " juntos" : last + " juntos";
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- história ---------- */
+  $("hist-titulo").textContent = SITE.historia.titulo;
+  $("hist-texto").textContent = SITE.historia.texto;
+  SITE.historia.momentos.forEach((m) => {
+    const ev = document.createElement("article");
+    ev.className = "event";
+    const text = document.createElement("div");
+    text.className = "text";
+    const date = document.createElement("div"); date.className = "date"; date.textContent = m.data;
+    const h3 = document.createElement("h3"); h3.textContent = m.titulo;
+    const p = document.createElement("p"); p.textContent = m.texto;
+    text.append(date, h3, p);
+    const media = document.createElement("div");
+    media.className = "media";
+    media.appendChild(polaroid("button", m.foto, m.titulo, true));
+    ev.append(text, media);
+    $("timeline").appendChild(ev);
+  });
+
+  /* ---------- galeria ---------- */
+  $("gal-titulo").textContent = SITE.galeria.titulo;
+  $("gal-texto").textContent = SITE.galeria.texto;
+  SITE.galeria.fotos.forEach((f) => {
+    $("grid").appendChild(polaroid("button", f.src, f.legenda, true));
+  });
+
+  /* ---------- motivos ---------- */
+  $("mot-titulo").textContent = SITE.motivos.titulo;
+  $("mot-texto").textContent = SITE.motivos.texto;
+  SITE.motivos.lista.forEach((txt) => {
+    const li = document.createElement("li"); li.textContent = txt;
+    $("mot-lista").appendChild(li);
+  });
+
+  /* ---------- carta ---------- */
+  $("carta-titulo").textContent = SITE.carta.titulo;
+  const btn = $("carta-btn");
+  btn.textContent = SITE.carta.botao;
+  SITE.carta.paragrafos.forEach((txt) => {
+    const p = document.createElement("p"); p.textContent = txt;
+    $("carta-texto").appendChild(p);
+  });
+  const sign = document.createElement("p");
+  sign.className = "sign"; sign.textContent = SITE.carta.assinatura;
+  $("carta-texto").appendChild(sign);
+  btn.addEventListener("click", () => {
+    const paper = $("carta-papel");
+    const open = paper.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? SITE.carta.botaoFechar : SITE.carta.botao;
+    if (open) { burst(26); setTimeout(() => paper.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }), 350); }
+  });
+
+  /* ---------- final ---------- */
+  $("fim-titulo").textContent = SITE.final.titulo;
+  $("fim-texto").textContent = SITE.final.texto;
+  $("rodape").textContent = SITE.rodape;
+
+  /* ---------- lightbox ---------- */
+  const lb = $("lightbox"), lbc = $("lb-content");
+  function openLightbox(src, caption) {
+    lbc.innerHTML = "";
+    lbc.appendChild(photoBox(src, caption, true));
+    const c = document.createElement("figcaption");
+    c.className = "cap"; c.textContent = caption || "";
+    lbc.appendChild(c);
+    lb.showModal();
+  }
+  lb.querySelector(".close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("close", () => { lbc.innerHTML = ""; }); // para o vídeo ao fechar
+
+  /* ---------- corações ---------- */
+  const layer = $("hearts");
+  function burst(n) {
+    if (reduceMotion) return;
+    const glyphs = ["♥", "♡", "❤"];
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 16 + Math.random() * 34 + "px";
+      h.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      h.style.animationDuration = 5 + Math.random() * 5 + "s";
+      h.style.animationDelay = Math.random() * 1.6 + "s";
+      h.style.color = ["#e0457b", "#ff8fb1", "#a3174f", "#d9c7f5"][Math.floor(Math.random() * 4)];
+      layer.appendChild(h);
+      h.addEventListener("animationend", () => h.remove());
+    }
+  }
+  window.addEventListener("load", () => setTimeout(() => burst(22), 500));
+  $("hero-btn").addEventListener("click", () => {
+    burst(18);
+    $("tempo").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
