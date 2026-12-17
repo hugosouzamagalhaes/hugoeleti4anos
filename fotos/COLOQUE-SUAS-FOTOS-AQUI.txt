@@ -1,0 +1,2 @@
+Coloque aqui as fotos de vocês (jpg, png, webp).
+Depois, no index.html, ajuste os nomes em "fotos/..." para bater com os seus arquivos.
